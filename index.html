@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enchanted Forest — Follow the Magical Lights</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Top Header & Compact HUD Bar -->
+    <header class="hud-bar" aria-label="Game Status HUD">
+      <div class="hud-brand">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <div>
+          <h1>Enchanted Forest</h1>
+          <p class="subtitle">Follow the magical lights to awaken the hidden shrine</p>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-card" id="status-card">
+          <span class="stat-label">Player Status</span>
+          <span class="stat-value" id="hud-status">Exploring</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Magical Lights</span>
+          <div class="stat-row">
+            <span class="stat-value accent-cyan" id="hud-lights">0 / 7</span>
+            <div class="pip-track" id="hud-light-pips" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Exploration</span>
+          <div class="stat-row">
+            <span class="stat-value accent-emerald" id="hud-exploration">0%</span>
+            <div class="progress-bar" aria-hidden="true">
+              <div class="progress-fill" id="hud-exploration-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Hidden Shrine</span>
+          <span class="stat-value accent-gold" id="hud-shrine">Veiled</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" id="btn-pulse" class="hud-btn" title="Send a guiding wisp toward the next light (Space)">
+          <span aria-hidden="true">✧</span> Guide
+        </button>
+        <button type="button" id="btn-audio" class="hud-btn" title="Toggle Music & Sound Effects (M)">
+          <span aria-hidden="true">🔊</span> Sound: On
+        </button>
+        <button type="button" id="btn-restart" class="hud-btn" title="Restart Adventure (R)">
+          <span aria-hidden="true">↻</span> Restart
+        </button>
+      </div>
+    </header>
+
+    <!-- Single-Screen Canvas Viewport -->
+    <main class="stage-wrapper">
+      <canvas
+        id="gameCanvas"
+        width="960"
+        height="580"
+        tabindex="0"
+        aria-label="Enchanted Forest 2D Adventure Canvas"
+      ></canvas>
+
+      <!-- Floating Toast Banner for Milestone Feedback -->
+      <div id="event-toast" class="event-toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Shrine Discovery Victory Overlay -->
+      <div id="victory-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+        <div class="modal-card">
+          <div class="modal-crest">✦ ❖ ✦</div>
+          <h2 id="victory-title">Hidden Shrine Discovered!</h2>
+          <p class="modal-desc">
+            Guided by the enchanted wisps, you pierced the ancient mist and awakened the Heart of the Forest.
+          </p>
+          <div class="modal-metrics">
+            <div class="metric">
+              <span class="metric-label">Lights Awakened</span>
+              <span class="metric-value" id="final-lights">7 / 7</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Forest Explored</span>
+              <span class="metric-value" id="final-explored">0%</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Journey Time</span>
+              <span class="metric-value" id="final-time">0:00</span>
+            </div>
+          </div>
+          <button type="button" id="btn-play-again" class="primary-btn">Explore Again</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Instructions & Lore Footer -->
+    <footer class="hud-footer">
+      <div class="instructions">
+        <span class="key-hint"><kbd>WASD</kbd> / <kbd>Arrows</kbd> Move</span>
+        <span class="key-hint"><kbd>Shift</kbd> Sprint</span>
+        <span class="key-hint"><kbd>Space</kbd> Guiding Wisp</span>
+        <span class="key-hint"><kbd>M</kbd> Sound</span>
+        <span class="key-hint"><kbd>R</kbd> Restart</span>
+      </div>
+      <div class="objective-text" id="hud-objective">
+        Follow the glowing cyan wisp to awaken the first magical light.
+      </div>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
